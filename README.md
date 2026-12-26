@@ -1,31 +1,37 @@
 # pyw
 
-pyw is a Telegram Mini App for keeping ideas, turning them into plans, and remembering where you've been. You share boards with friends, so everyone sees the same plans.
+Plan weekends with friends, right inside Telegram.
+
+pyw is a Telegram Mini App for saving ideas, putting them on dates and remembering where you've been. Boards are shared with friends, so everyone sees the same plans.
 
 Bot: [@pyweekbot](https://t.me/pyweekbot)
 
-## Why
-
-Plans for the weekend usually live in chats and get lost there. pyw keeps them in the same place you talk about them, without another app to install.
-
 ## How it works
 
-- **Ideas.** Places, walks and events you want to try someday.
-- **Plans.** Ideas with a date. They sit on a calendar feed.
-- **Memories.** Plans become memories the day after they happen.
-- **Boards.** Items belong to boards. You can share a board with friends.
+- **Ideas.** Places, walks and events you might want to try.
+- **Plans.** Things on a date. Create one directly, or make a separate Plan from an Idea.
+- **Memories.** Plans become Memories the day after their date.
+- **Boards.** Items belong to boards. Invite friends to share a board; only its members can see it.
+
+## Why
+
+Weekend plans live in chats and get lost there. pyw keeps them where you already talk, without another app to install.
+
+pyw has no streaks, scores or goals.
 
 ## Tech
 
-- React for the interface
-- Telegram Mini App SDK
-- Telegram Serverless for the backend and database
+- React, Vite and the Telegram Mini App SDK
+- Cloudflare Workers and D1 for development
+- Telegram Serverless for production, when available
 - Google AI Studio for building, GitHub as the source of truth
 
 ## Run locally
 
 Coming with the foundation epic.
 
-## Docs
+## Related
 
-Start with [docs/README.md](docs/README.md).
+- [Documentation index](docs/README.md)
+- [Architecture](docs/architecture.md)
+- [Data model](docs/data-model.md)
