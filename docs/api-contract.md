@@ -1,6 +1,6 @@
 # API contract
 
-The operations the interface asks the backend for. Both backends implement exactly these. Every operation requires verified Telegram `initData`.
+The operations the interface asks the backend for. Both backends implement exactly these. Every operation requires a verified Telegram user; each adapter does the verification (see architecture.md).
 
 Status: draft. Inputs, outputs and errors are filled in per operation as we build them.
 
