@@ -95,4 +95,3 @@ The build log has one H2 per Step and one H3 per issue entry. Title entries `YYY
 ## Related
 
 - [Documentation index](../../docs/README.md)
-- [Copilot instructions](../copilot-instructions.md)
