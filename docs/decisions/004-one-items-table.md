@@ -6,7 +6,7 @@ Accepted
 
 ## Date
 
-Date: 26.12.2026
+26.12.2026
 
 ## Context
 
