@@ -25,7 +25,7 @@ Put references at the end, one per line. Use `Closes #N` when the commit complet
 ## Examples
 
 ```text
-Add magic link sign-in
+Add board selector
 ```
 
 ## Related
