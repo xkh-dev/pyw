@@ -38,7 +38,7 @@ The add button that creates Ideas and Plans also offers New board. This keeps al
 
 ## Decision
 
-Not yet. We keep the draft rule from option 1: a new board is saved only when something is added to it. The entry point is still open.
+Not yet. We keep the draft rule from option 1: a new board is saved only when its first item is added or the owner creates an invite. The entry point is a common plus button on the right top corner.
 
 ## Open question
 
