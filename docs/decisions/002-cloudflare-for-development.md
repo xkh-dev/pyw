@@ -1,7 +1,12 @@
 # 002 · Cloudflare for development
 
-Status: accepted
-Date: 2026-12-26
+## Status
+
+Accepted
+
+## Date
+
+26.12.2026
 
 ## Context
 
