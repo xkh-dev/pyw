@@ -76,7 +76,7 @@ New doc types need a clear reader and a place in this list.
 
 ## Build log
 
-The build log has one H2 per Step and one H3 per issue entry. Title entries `YYYY-MM-DD · #<issue> <issue title>` and list their PR numbers. Use the entry format for the issue type:
+The build log has one H2 per Step and one H3 per issue entry. Title entries `DD.MM.YYYY · #<issue> <issue title>` and list their PR numbers. Use the entry format for the issue type:
 
 - Story: the user story, what changed for people using the app, and why.
 - Task: what changed and why.
