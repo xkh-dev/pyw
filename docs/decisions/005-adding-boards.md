@@ -1,7 +1,12 @@
 # 005 · Adding boards
 
-Status: accepted
-Date: 29.12.2026
+## Status
+
+Accepted
+
+## Date
+
+29.12.2026
 
 ## Context
 
