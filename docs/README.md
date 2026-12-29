@@ -14,6 +14,7 @@ Browse this index to find pyw's documentation, references and repository rules.
 - [002 · Cloudflare for development](decisions/002-cloudflare-for-development.md)
 - [003 · Navigation](decisions/003-navigation.md)
 - [004 · One Items table](decisions/004-one-items-table.md)
+- [005 · Adding boards](decisions/005-adding-boards.md)
 
 ## Reference
 
@@ -43,4 +44,4 @@ Browse this index to find pyw's documentation, references and repository rules.
 
 ## Not now
 
-Search, board archive, leaving a board, drag and drop, item type interface.
+**Later:** Forwarded board, search, board archive, leaving a board, reminders, drag and drop, showing pills with item types.
