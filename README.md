@@ -35,3 +35,5 @@ Coming with the foundation epic.
 - [Documentation index](docs/README.md)
 - [Architecture](docs/architecture.md)
 - [Data model](docs/data-model.md)
+- [API contract](docs/api-contract.md)
+- [Design system](docs/design-system.md)
