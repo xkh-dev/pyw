@@ -53,5 +53,17 @@ States: Memory (tag and muted text), Pinned (in the Pinned section).
 ## Ideas tab
 
 - A plain background, no dots.
-- A Memories card at the top. It shows recent Memory titles, or "Your past Plans become Memories." It opens the Memories screen.
+- A Memories card above the Pinned section. It shows recent Memory titles, or "Your past Plans become Memories." Tapping it opens the Memories screen.
+- Pulling down on the Ideas list also opens the Memories screen.
+- Memories sit above Ideas because they're where new Ideas come from.
 - A Pinned section, then all Ideas.
+
+## Board selector
+
+| Tab | Look |
+|---|---|
+| All | Neutral, no board colour. Always first |
+| Boards | Their board colour and colour name |
+| Forwarded (later) | Telegram's forward icon, no name |
+
+A new board opens empty, with actions for the current Space (+ Add Plan or + Add Idea) and an invite action. How people create a board is open (see decision 005).

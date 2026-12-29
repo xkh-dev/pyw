@@ -21,5 +21,5 @@ List any content or implementation choices you made to resolve ambiguity, or wri
 
 ## Related
 
-- [Contributing](https://github.com/xkh-dev/walk-log/blob/main/CONTRIBUTING.md)
-- [Documentation index](https://github.com/xkh-dev/walk-log/blob/main/docs/README.md)
+- [Contributing](https://github.com/xkh-dev/pyw/blob/main/CONTRIBUTING.md)
+- [Documentation index](https://github.com/xkh-dev/pyw/blob/main/docs/README.md)

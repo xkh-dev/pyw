@@ -37,18 +37,24 @@ flowchart LR
 
 ## Rules
 
-- The backend verifies Telegram `initData` on every request, then checks that the user may access the requested board or item. The frontend never decides access.
-- Cloudflare verifies `initData` with a secret derived from the bot token, stored as a Worker secret.
-- Business rules are written once, in shared modules. Adapters only store and read data.
+- Every request comes from a verified Telegram user. The adapter does the check:
+  - Cloudflare verifies Mini App `initData` with a secret derived from the bot token, stored as a Worker secret.
+  - Telegram Serverless uses the verified caller context the platform provides.
+- After that, the backend checks that the user may access the requested board or item. The frontend never decides access.
+- Business rules are written once, in shared modules. Adapters only verify users, store data and read it.
+- Shared modules are plain JavaScript with no dependencies. Provider-specific code and dependencies live only inside their adapter.
 - Cloudflare is temporary. No Cloudflare-specific code outside its adapter.
 - We don't store real production data in Cloudflare, so moving to Serverless needs no data migration.
+
+## Item state
+
+An item's state (Idea, Plan, Memory) isn't stored. It's worked out from the item's date and the board's timezone each time the item is read. No scheduled job is needed for Plan → Memory.
 
 ## Telegram Serverless limits to plan for
 
 - JavaScript and the platform SDK only. No npm packages at runtime.
 - SQLite without foreign keys. The backend checks relations itself.
-- Scheduled jobs run in UTC. The Plan → Memory change converts from the board's timezone.
-- Delayed tasks run at most 24 hours ahead and don't retry. Use a recurring scheduled job for the Memory change.
+- Scheduled jobs run in UTC, and delayed tasks run at most 24 hours ahead with no retry. Keep this in mind for future features such as reminders.
 
 ## Localisation
 
