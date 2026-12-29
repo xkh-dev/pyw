@@ -23,11 +23,19 @@ Status: draft. Inputs, outputs and errors are filled in per operation as we buil
 | Operation | Does | Permission |
 |---|---|---|
 | `listBoards` | Boards the user is a member of | Member |
-| `createBoard` | New board, the user becomes owner | Anyone |
-| `updateBoard` | Name, colour | Owner |
+| `createBoard` | Saves a draft board; the user becomes owner. Called on the first item or invite | Anyone |
+| `updateBoard` | Name, colour, reference timezone | Owner |
 | `listMembers` | Who is on the board | Member |
 | `createInvite` | Invite link | Owner |
 | `acceptInvite` | Join a board | Invite holder |
+| `removeMember` | Remove someone from the board | Owner |
+
+## Board preferences
+
+| Operation | Does | Data |
+|---|---|---|
+| `getBoardPreferences` | Board order, default board, All shown and position | Personal |
+| `updateBoardPreferences` | Change any of these | Personal |
 
 ## Items
 
