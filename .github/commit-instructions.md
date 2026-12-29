@@ -4,6 +4,7 @@ A useful commit title and body help you see what changed and why. Follow these c
 
 ## Title
 
+- Use the imperative and sentence case, example: `Add board selector`, not `Added board selector`.
 - Don't add a prefix (`feat:`, `chore:`) or a period at the end.
 - Keep the title under 60 characters.
 - Name the feature as a user sees it, not a file name.
