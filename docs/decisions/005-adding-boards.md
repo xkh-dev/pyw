@@ -1,7 +1,7 @@
 # 005 · Adding boards
 
-Status: open
-Date: 2026-12-29
+Status: accepted
+Date: 29.12.2026
 
 ## Context
 
@@ -36,13 +36,13 @@ The add button that creates Ideas and Plans also offers New board. This keeps al
 - An option in Settings or in the board menu
 - Inviting a friend, which can suggest creating a shared board
 
+### 5 · A plus button in the top right corner
+
+One plus button, always in the same place, for creating anything: an Idea, a Plan or a board. It's discoverable without suggesting extra boards.
+
 ## Decision
 
-Not yet. We keep the draft rule from option 1: a new board is saved only when its first item is added or the owner creates an invite. The entry point is a common plus button on the right top corner.
-
-## Open question
-
-How do we show people they can add more boards, without pushing them to make boards they don't need?
+Use one plus button in the top right corner as the entry point for creating boards. A new board is saved only when its first item is added or the owner creates an invite.
 
 ## Consequences
 
