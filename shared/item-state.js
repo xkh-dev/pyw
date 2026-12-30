@@ -84,8 +84,8 @@ export function getWeekDateKeys(dateKey) {
 }
 
 /**
- * Returns a Monday-first calendar grid (array of YYYY-MM-DD keys) covering
- * the month of the given YYYY-MM-DD key.
+ * Returns a fixed 42-cell (6-row) Monday-first calendar grid covering the
+ * month of the given YYYY-MM-DD key so month changes never shift height.
  *
  * @param {string} dateKey
  * @returns {string[]}
@@ -93,11 +93,43 @@ export function getWeekDateKeys(dateKey) {
 export function getMonthGridDateKeys(dateKey) {
   const [y, m] = dateKey.split('-').map(Number);
   const firstOfMonth = `${y}-${String(m).padStart(2, '0')}-01`;
-  const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
   const firstUtc = new Date(Date.UTC(y, m - 1, 1));
   const firstWeekday = firstUtc.getUTCDay();
   const leadingDays = firstWeekday === 0 ? 6 : firstWeekday - 1;
   const startKey = shiftDateKey(firstOfMonth, -leadingDays);
-  const totalCells = Math.ceil((leadingDays + lastDay) / 7) * 7;
-  return Array.from({ length: totalCells }, (_, i) => shiftDateKey(startKey, i));
+  return Array.from({ length: 42 }, (_, i) => shiftDateKey(startKey, i));
+}
+
+/**
+ * Returns all YYYY-MM-DD keys belonging to the month of the given dateKey.
+ *
+ * @param {string} dateKey
+ * @returns {string[]}
+ */
+export function getMonthDateKeys(dateKey) {
+  const [y, m] = dateKey.split('-').map(Number);
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const monthPrefix = `${y}-${String(m).padStart(2, '0')}`;
+  return Array.from(
+    { length: daysInMonth },
+    (_, i) => `${monthPrefix}-${String(i + 1).padStart(2, '0')}`
+  );
+}
+
+/**
+ * Shifts a YYYY-MM-DD key by a number of calendar months, clamping the day
+ * to the target month's length (e.g. Jan 31 + 1 month -> Feb 28).
+ *
+ * @param {string} dateKey
+ * @param {number} monthDelta
+ * @returns {string}
+ */
+export function shiftMonthDateKey(dateKey, monthDelta) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const target = new Date(Date.UTC(y, m - 1 + monthDelta, 1));
+  const targetYear = target.getUTCFullYear();
+  const targetMonth = target.getUTCMonth();
+  const maxDay = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
+  const clampedDay = Math.min(d, maxDay);
+  return `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
 }

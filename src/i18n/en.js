@@ -27,19 +27,30 @@ export const EN_STRINGS = Object.freeze({
   'ideas.pinned': 'Pinned',
   'ideas.all': 'Ideas',
   'ideas.empty': 'No ideas on this board yet.',
+  'ideas.emptyAction': 'Save an idea',
 
   'plans.today': 'Today',
   'plans.emptyDay': 'Tap to add a Plan',
+  'plans.emptyAction': 'Add a Plan',
   'plans.calendarLabel': 'Calendar',
+
+  'calendar.prevMonth': 'Previous month',
+  'calendar.nextMonth': 'Next month',
+  'calendar.dayEmpty': '{date}, no plans',
+  'calendar.dayWithOnePlan': '{date}, 1 plan',
+  'calendar.dayWithPlans': '{date}, {count} plans',
 
   'memories.title': 'Memories',
   'memories.empty': 'Your past Plans become Memories.',
+  'memories.planAction': 'Plan',
+  'memories.copiedToPlans': 'Planned as a new copy (preview only)',
 
   'item.memoryTag': 'Memory',
+  'item.pinnedTag': 'Pinned',
   'item.leaveBy': 'Leave {time}',
   'item.travelTime': '{duration}',
   'item.map2gis': '2GIS',
-  'item.mapYandex': 'Yandex',
+  'item.mapYandex': 'Я',
 
   'settings.title': 'Settings',
   'settings.theme': 'Theme',

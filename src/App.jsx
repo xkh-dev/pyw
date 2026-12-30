@@ -1,9 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   ITEM_STATE,
   deriveItemState,
-  getMonthGridDateKeys,
+  getMonthDateKeys,
   getWeekDateKeys,
+  shiftMonthDateKey,
 } from '../shared/item-state.js';
 import {
   SPACES,
@@ -12,12 +20,14 @@ import {
   stepNavigation,
 } from '../shared/navigation.js';
 import BoardSelector from './components/BoardSelector.jsx';
+import Calendar from './components/Calendar.jsx';
 import ItemCard from './components/ItemCard.jsx';
+import MemoriesSheet from './components/MemoriesSheet.jsx';
 import SpacesBar from './components/SpacesBar.jsx';
 import { t } from './i18n/en.js';
 import {
   formatDayNumber,
-  formatMonthYear,
+  formatMonthName,
   formatShortDate,
   formatWeekdayShort,
 } from './i18n/format.js';
@@ -59,7 +69,16 @@ function resolveTheme(theme) {
 
 function PlusIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
       <path d="M12 5v14" />
       <path d="M5 12h14" />
     </svg>
@@ -68,7 +87,17 @@ function PlusIcon() {
 
 function ChevronRightIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="m9 6 6 6-6 6" />
     </svg>
   );
@@ -81,14 +110,18 @@ export default function App() {
   });
   const [theme, setTheme] = useState(readInitialTheme);
   const [selectedDate, setSelectedDate] = useState(SAMPLE_TODAY_KEY);
+  const [visibleMonthKey, setVisibleMonthKey] = useState(SAMPLE_TODAY_KEY);
   const [calendarExpanded, setCalendarExpanded] = useState(false);
   const [createMenuOpen, setCreateMenuOpen] = useState(false);
   const [memoriesOpen, setMemoriesOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
   const mainRef = useRef(null);
+  const topOverlayRef = useRef(null);
   const touchStartRef = useRef(null);
   const toastTimerRef = useRef(null);
+  const scrollFrameRef = useRef(null);
+  const prevSpaceRef = useRef(null);
 
   const showToast = (message) => {
     setToastMessage(message);
@@ -131,11 +164,17 @@ export default function App() {
     };
   }, [theme]);
 
-  useEffect(() => () => {
-    if (toastTimerRef.current) {
-      clearTimeout(toastTimerRef.current);
-    }
-  }, []);
+  useEffect(
+    () => () => {
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
+      }
+      if (scrollFrameRef.current) {
+        cancelAnimationFrame(scrollFrameRef.current);
+      }
+    },
+    []
+  );
 
   const boardTimeZones = useMemo(() => {
     const map = {};
@@ -153,15 +192,20 @@ export default function App() {
 
     return filtered.map((item) => ({
       item,
-      state: deriveItemState(item, boardTimeZones[item.boardId] || SAMPLE_TIME_ZONE),
+      state: deriveItemState(
+        item,
+        boardTimeZones[item.boardId] || SAMPLE_TIME_ZONE
+      ),
     }));
   }, [nav.boardId, boardTimeZones]);
 
   const pinnedIdeas = useMemo(
     () =>
-      visibleItems.filter(
-        ({ item, state }) => state === ITEM_STATE.IDEA && item.pinned
-      ),
+      visibleItems
+        .filter(({ item, state }) => state === ITEM_STATE.IDEA && item.pinned)
+        .sort((a, b) =>
+          (b.item.pinnedAt || '').localeCompare(a.item.pinnedAt || '')
+        ),
     [visibleItems]
   );
 
@@ -173,6 +217,8 @@ export default function App() {
     [visibleItems]
   );
 
+  const hasAnyIdeas = pinnedIdeas.length > 0 || regularIdeas.length > 0;
+
   const memories = useMemo(
     () =>
       visibleItems
@@ -181,10 +227,16 @@ export default function App() {
     [visibleItems]
   );
 
-  const plansByDate = useMemo(() => {
+  // Include both Plans and past-date Memories in the chronological feed so
+  // Memory cards appear right after their date as shown in the Figma design.
+  const feedItemsByDate = useMemo(() => {
     const grouped = new Map();
     for (const entry of visibleItems) {
-      if (entry.state !== ITEM_STATE.PLAN || !entry.item.date) {
+      if (
+        (entry.state !== ITEM_STATE.PLAN &&
+          entry.state !== ITEM_STATE.MEMORY) ||
+        !entry.item.date
+      ) {
         continue;
       }
       const list = grouped.get(entry.item.date) || [];
@@ -192,17 +244,33 @@ export default function App() {
       grouped.set(entry.item.date, list);
     }
     for (const list of grouped.values()) {
-      list.sort((a, b) =>
-        (a.item.startTime || '').localeCompare(b.item.startTime || '')
-      );
+      list.sort((a, b) => {
+        const aHasTime = Boolean(a.item.startTime);
+        const bHasTime = Boolean(b.item.startTime);
+        if (aHasTime !== bHasTime) {
+          return aHasTime ? -1 : 1;
+        }
+        return (a.item.startTime || '').localeCompare(b.item.startTime || '');
+      });
     }
     return grouped;
   }, [visibleItems]);
 
-  const weekKeys = useMemo(() => getWeekDateKeys(selectedDate), [selectedDate]);
-  const monthKeys = useMemo(() => getMonthGridDateKeys(selectedDate), [selectedDate]);
-  const selectedMonthPrefix = selectedDate.slice(0, 7);
-  const calendarKeys = calendarExpanded ? monthKeys : weekKeys;
+  const planCountsByDate = useMemo(() => {
+    const counts = new Map();
+    for (const [dateKey, list] of feedItemsByDate.entries()) {
+      counts.set(dateKey, list.length);
+    }
+    return counts;
+  }, [feedItemsByDate]);
+
+  const feedDateKeys = useMemo(() => {
+    const keySet = new Set(getWeekDateKeys(selectedDate));
+    for (const dateKey of getMonthDateKeys(visibleMonthKey)) {
+      keySet.add(dateKey);
+    }
+    return Array.from(keySet).sort((a, b) => a.localeCompare(b));
+  }, [selectedDate, visibleMonthKey]);
 
   const memoriesPreviewText = memories.length
     ? memories
@@ -210,6 +278,52 @@ export default function App() {
         .map(({ item }) => item.title)
         .join(' · ')
     : t('ideas.memoriesEmpty');
+
+  const scrollToDay = useCallback((dateKey, behavior = 'smooth') => {
+    const mainEl = mainRef.current;
+    const target = document.getElementById(`day-${dateKey}`);
+    if (!mainEl || !target) {
+      return;
+    }
+    const mainRect = mainEl.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const overlayHeight = topOverlayRef.current?.offsetHeight ?? 0;
+    const nextTop =
+      mainEl.scrollTop + (targetRect.top - mainRect.top) - overlayHeight - 10;
+    mainEl.scrollTo({ top: Math.max(0, nextTop), behavior });
+  }, []);
+
+  useLayoutEffect(() => {
+    const enteringPlans =
+      nav.space === SPACES.PLANS && prevSpaceRef.current !== SPACES.PLANS;
+    prevSpaceRef.current = nav.space;
+    if (!enteringPlans) {
+      return;
+    }
+    scrollToDay(SAMPLE_TODAY_KEY, 'auto');
+  }, [nav.space, scrollToDay]);
+
+  const handleSelectDate = (dateKey) => {
+    setSelectedDate(dateKey);
+    if (!dateKey.startsWith(visibleMonthKey.slice(0, 7))) {
+      setVisibleMonthKey(dateKey);
+    }
+    if (scrollFrameRef.current) {
+      cancelAnimationFrame(scrollFrameRef.current);
+    }
+    scrollFrameRef.current = requestAnimationFrame(() => {
+      scrollToDay(dateKey, 'smooth');
+    });
+  };
+
+  const handleToggleCalendar = () => {
+    setCalendarExpanded((open) => {
+      if (!open) {
+        setVisibleMonthKey(selectedDate);
+      }
+      return !open;
+    });
+  };
 
   const handleTouchStart = (event) => {
     if (event.touches.length !== 1) {
@@ -257,32 +371,71 @@ export default function App() {
     showToast(t('action.previewOnly'));
   };
 
+  const handlePlanFromMemory = () => {
+    showToast(t('memories.copiedToPlans'));
+  };
+
+  const isPlans = nav.space === SPACES.PLANS;
   const isSettings = nav.space === SPACES.SETTINGS;
+  const hasBoardBar = !isSettings;
+  let lastFeedMonth = '';
 
   return (
-    <div className="app-shell">
-      <header className={`top-bar${isSettings ? ' top-bar--settings' : ''}`}>
-        {isSettings ? (
-          <h1 className="top-bar__title">{t('settings.title')}</h1>
-        ) : (
-          <BoardSelector
-            boards={SAMPLE_BOARDS}
-            activeBoardId={nav.boardId}
-            onSelectBoard={(boardId) =>
-              setNav((current) => selectBoard(current, boardId, ALL_BOARD_IDS))
-            }
-          />
-        )}
+    <div className={`app-shell app-shell--${nav.space}`}>
+      {hasBoardBar && <div className="top-fade" aria-hidden="true" />}
 
-        <button
-          type="button"
-          className="add-button"
-          aria-label={t('action.add')}
-          onClick={() => setCreateMenuOpen(true)}
+      <div
+        ref={topOverlayRef}
+        className={`top-overlay${hasBoardBar ? ' top-overlay--floating' : ''}${isPlans ? ' top-overlay--plans' : ''}${isSettings ? ' top-overlay--settings' : ''}`}
+      >
+        <header
+          className={`top-bar${isSettings ? ' top-bar--settings' : ''}`}
         >
-          <PlusIcon />
-        </button>
-      </header>
+          {isSettings ? (
+            <h1 className="top-bar__title">{t('settings.title')}</h1>
+          ) : (
+            <>
+              <BoardSelector
+                boards={SAMPLE_BOARDS}
+                activeBoardId={nav.boardId}
+                onSelectBoard={(boardId) =>
+                  setNav((current) =>
+                    selectBoard(current, boardId, ALL_BOARD_IDS)
+                  )
+                }
+              />
+              <button
+                type="button"
+                className="add-button"
+                aria-label={t('action.add')}
+                onClick={() => setCreateMenuOpen(true)}
+              >
+                <PlusIcon />
+              </button>
+            </>
+          )}
+        </header>
+
+        {isPlans && (
+          <div className="calendar-float">
+            <Calendar
+              todayKey={SAMPLE_TODAY_KEY}
+              selectedDate={selectedDate}
+              visibleMonthKey={visibleMonthKey}
+              expanded={calendarExpanded}
+              planCountsByDate={planCountsByDate}
+              onSelectDate={handleSelectDate}
+              onToggleExpand={handleToggleCalendar}
+              onPrevMonth={() =>
+                setVisibleMonthKey((current) => shiftMonthDateKey(current, -1))
+              }
+              onNextMonth={() =>
+                setVisibleMonthKey((current) => shiftMonthDateKey(current, 1))
+              }
+            />
+          </div>
+        )}
+      </div>
 
       <main
         ref={mainRef}
@@ -290,118 +443,87 @@ export default function App() {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        {nav.space === SPACES.PLANS && (
-          <div className="view-container">
-            <section
-              className="calendar-card"
-              aria-label={t('plans.calendarLabel')}
-            >
-              <div className="calendar-header">
-                <span className="calendar-header__label">
-                  {formatMonthYear(selectedDate)}
-                </span>
-                <button
-                  type="button"
-                  className="calendar-header__toggle"
-                  onClick={() => setCalendarExpanded((open) => !open)}
-                >
-                  {calendarExpanded
-                    ? t('action.collapseCalendar')
-                    : t('action.expandCalendar')}
-                </button>
-              </div>
-
-              <div className="calendar-weekdays" aria-hidden="true">
-                {weekKeys.map((dateKey) => (
-                  <span key={dateKey} className="calendar-weekday">
-                    {formatWeekdayShort(dateKey)}
-                  </span>
-                ))}
-              </div>
-
-              <div className="calendar-grid">
-                {calendarKeys.map((dateKey) => {
-                  const isToday = dateKey === SAMPLE_TODAY_KEY;
-                  const isSelected = dateKey === selectedDate;
-                  const isOutside =
-                    calendarExpanded &&
-                    !dateKey.startsWith(selectedMonthPrefix);
-                  const hasPlans = plansByDate.has(dateKey);
-
-                  const dayClasses = ['calendar-day'];
-                  if (isOutside) dayClasses.push('calendar-day--outside');
-                  if (isToday && !isSelected) dayClasses.push('calendar-day--today');
-                  if (isSelected) dayClasses.push('calendar-day--selected');
-
-                  return (
-                    <button
-                      key={dateKey}
-                      type="button"
-                      className={dayClasses.join(' ')}
-                      onClick={() => setSelectedDate(dateKey)}
-                    >
-                      <span>{formatDayNumber(dateKey)}</span>
-                      <span
-                        className={`calendar-day__dot${hasPlans ? '' : ' calendar-day__dot--hidden'}`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
+        {isPlans && (
+          <div className="plans-screen">
             <div className="plans-feed">
-              {weekKeys.map((dateKey) => {
-                const dayPlans = plansByDate.get(dateKey) || [];
-                const isToday = dateKey === SAMPLE_TODAY_KEY;
-                const isEmpty = dayPlans.length === 0;
+              {feedDateKeys.map((dateKey) => {
+                const dayItems = feedItemsByDate.get(dateKey) || [];
+                const isEmpty = dayItems.length === 0;
+                const monthLabel = formatMonthName(dateKey);
+                const showMonth = monthLabel !== lastFeedMonth;
+                if (showMonth) {
+                  lastFeedMonth = monthLabel;
+                }
 
                 return (
-                  <section key={dateKey} className="date-row">
-                    <div
-                      className={`date-rail${isEmpty ? ' date-rail--empty' : ''}`}
-                    >
-                      <span className="date-rail__day">
-                        {formatDayNumber(dateKey)}
-                      </span>
-                      <span className="date-rail__weekday">
-                        {formatWeekdayShort(dateKey)}
-                      </span>
-                      {isToday && (
-                        <span className="date-rail__today-mark">
-                          {t('plans.today')}
-                        </span>
-                      )}
-                    </div>
+                  <div key={dateKey} className="date-group">
+                    {showMonth && (
+                      <div className="month-divider">{monthLabel}</div>
+                    )}
 
-                    <div className="date-row__cards">
-                      {isEmpty ? (
-                        <button
-                          type="button"
-                          className="empty-day-slot"
-                          onClick={() =>
+                    <section
+                      id={`day-${dateKey}`}
+                      className={`date-row${isEmpty ? ' date-row--empty' : ''}`}
+                    >
+                      <button
+                        type="button"
+                        className={`date-rail${isEmpty ? ' date-rail--empty' : ''}`}
+                        aria-label={
+                          isEmpty
+                            ? t('action.previewDraftForDate', {
+                                date: formatShortDate(dateKey),
+                              })
+                            : formatShortDate(dateKey)
+                        }
+                        onClick={() => {
+                          setSelectedDate(dateKey);
+                          if (isEmpty) {
                             showToast(
                               t('action.previewDraftForDate', {
                                 date: formatShortDate(dateKey),
                               })
-                            )
+                            );
                           }
-                        >
-                          {t('plans.emptyDay')}
-                        </button>
-                      ) : (
-                        dayPlans.map(({ item, state }) => (
-                          <ItemCard
-                            key={item.id}
-                            item={item}
-                            state={state}
-                            layout="plan"
+                        }}
+                      >
+                        <span className="date-rail__weekday">
+                          {formatWeekdayShort(dateKey)}
+                        </span>
+                        <span className="date-rail__day">
+                          {formatDayNumber(dateKey)}
+                        </span>
+                      </button>
+
+                      <div className="date-row__cards">
+                        {isEmpty ? (
+                          <button
+                            type="button"
+                            className="empty-day-slot"
+                            aria-label={t('action.previewDraftForDate', {
+                              date: formatShortDate(dateKey),
+                            })}
+                            onClick={() => {
+                              setSelectedDate(dateKey);
+                              showToast(
+                                t('action.previewDraftForDate', {
+                                  date: formatShortDate(dateKey),
+                                })
+                              );
+                            }}
                           />
-                        ))
-                      )}
-                    </div>
-                  </section>
+                        ) : (
+                          dayItems.map(({ item, state }) => (
+                            <ItemCard
+                              key={item.id}
+                              item={item}
+                              state={state}
+                              layout="plan"
+                            />
+                          ))
+                        )}
+                      </div>
+                    </section>
+                  </div>
                 );
               })}
             </div>
@@ -415,6 +537,9 @@ export default function App() {
               className="memories-banner"
               onClick={() => setMemoriesOpen(true)}
             >
+              <span className="memories-banner__icon" aria-hidden="true">
+                💾
+              </span>
               <div className="memories-banner__body">
                 <div className="memories-banner__label">
                   {t('ideas.memories')}
@@ -428,47 +553,63 @@ export default function App() {
               </span>
             </button>
 
-            {pinnedIdeas.length > 0 && (
-              <section className="section-block">
-                <h2 className="section-label">{t('ideas.pinned')}</h2>
-                <div className="cards-stack">
-                  {pinnedIdeas.map(({ item, state }) => (
-                    <ItemCard
-                      key={item.id}
-                      item={item}
-                      state={state}
-                      layout="idea"
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
+            {hasAnyIdeas ? (
+              <>
+                {pinnedIdeas.length > 0 && (
+                  <section className="section-block">
+                    <h2 className="section-label">{t('ideas.pinned')}</h2>
+                    <div className="cards-stack">
+                      {pinnedIdeas.map(({ item, state }) => (
+                        <ItemCard
+                          key={item.id}
+                          item={item}
+                          state={state}
+                          layout="idea"
+                        />
+                      ))}
+                    </div>
+                  </section>
+                )}
 
-            <section className="section-block">
-              <h2 className="section-label">{t('ideas.all')}</h2>
-              {regularIdeas.length > 0 ? (
-                <div className="cards-stack">
-                  {regularIdeas.map(({ item, state }) => (
-                    <ItemCard
-                      key={item.id}
-                      item={item}
-                      state={state}
-                      layout="idea"
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div className="empty-state">{t('ideas.empty')}</div>
-              )}
-            </section>
+                {regularIdeas.length > 0 && (
+                  <section className="section-block">
+                    <h2 className="section-label">{t('ideas.all')}</h2>
+                    <div className="cards-stack">
+                      {regularIdeas.map(({ item, state }) => (
+                        <ItemCard
+                          key={item.id}
+                          item={item}
+                          state={state}
+                          layout="idea"
+                        />
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </>
+            ) : (
+              <div className="empty-action-wrap">
+                <button
+                  type="button"
+                  className="empty-action-btn"
+                  onClick={() => showToast(t('action.previewOnly'))}
+                >
+                  {t('ideas.emptyAction')}
+                </button>
+              </div>
+            )}
           </div>
         )}
 
-        {nav.space === SPACES.SETTINGS && (
+        {isSettings && (
           <div className="view-container">
             <section className="settings-group">
               <h2 className="settings-group__title">{t('settings.theme')}</h2>
-              <div className="segmented-control" role="radiogroup" aria-label={t('settings.theme')}>
+              <div
+                className="segmented-control"
+                role="radiogroup"
+                aria-label={t('settings.theme')}
+              >
                 {[
                   { id: 'light', labelKey: 'settings.themeLight' },
                   { id: 'dark', labelKey: 'settings.themeDark' },
@@ -493,6 +634,8 @@ export default function App() {
           </div>
         )}
       </main>
+
+      <div className="bottom-fade" aria-hidden="true" />
 
       <SpacesBar
         activeSpace={nav.space}
@@ -555,44 +698,11 @@ export default function App() {
       )}
 
       {memoriesOpen && (
-        <div
-          className="sheet-backdrop"
-          onClick={() => setMemoriesOpen(false)}
-        >
-          <div
-            className="sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t('memories.title')}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="sheet__header">
-              <h2 className="sheet__title">{t('memories.title')}</h2>
-              <button
-                type="button"
-                className="sheet__close"
-                onClick={() => setMemoriesOpen(false)}
-              >
-                {t('action.close')}
-              </button>
-            </div>
-            <div className="sheet__body">
-              {memories.length > 0 ? (
-                memories.map(({ item, state }) => (
-                  <ItemCard
-                    key={item.id}
-                    item={item}
-                    state={state}
-                    layout="idea"
-                    showDate
-                  />
-                ))
-              ) : (
-                <div className="empty-state">{t('memories.empty')}</div>
-              )}
-            </div>
-          </div>
-        </div>
+        <MemoriesSheet
+          memories={memories}
+          onPlanFromMemory={handlePlanFromMemory}
+          onClose={() => setMemoriesOpen(false)}
+        />
       )}
 
       {toastMessage && (

@@ -45,8 +45,25 @@ export function formatShortDate(dateKey, locale = getLocale()) {
   }).format(dateKeyToNoonUtc(dateKey));
 }
 
+export function formatMonthName(dateKey, locale = getLocale()) {
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: 'UTC',
+    month: 'long',
+  }).format(dateKeyToNoonUtc(dateKey));
+}
+
+export function formatFullDate(dateKey, locale = getLocale()) {
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: 'UTC',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(dateKeyToNoonUtc(dateKey));
+}
+
 /**
- * Formats an HH:mm 24-hour time string in the user's locale.
+ * Formats an HH:mm 24-hour time string.
  *
  * @param {string | null | undefined} timeStr
  * @param {string} [locale]
@@ -65,5 +82,26 @@ export function formatTime(timeStr, locale = getLocale()) {
     timeZone: 'UTC',
     hour: '2-digit',
     minute: '2-digit',
+    hourCycle: 'h23',
   }).format(date);
+}
+
+/**
+ * Formats a start and optional end HH:mm time in 24-hour format (e.g. 19:30–22:15).
+ *
+ * @param {string | null | undefined} startTime
+ * @param {string | null | undefined} [endTime]
+ * @param {string} [locale]
+ * @returns {string}
+ */
+export function formatTimeRange(startTime, endTime, locale = getLocale()) {
+  const start = formatTime(startTime, locale);
+  if (!start) {
+    return '';
+  }
+  const end = formatTime(endTime, locale);
+  if (!end) {
+    return start;
+  }
+  return `${start}–${end}`;
 }

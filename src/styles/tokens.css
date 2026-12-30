@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Design tokens (docs/design-system.md)
+   Design tokens (docs/design-system.md + Figma Plans screen)
    ========================================================================== */
 
 :root {
@@ -10,35 +10,117 @@
   --surface-card: #FFFFFF;
   --ink: #1C1C1E;
   --ink-muted: #8E8E93;
+  --ink-empty-day: #C7C7CC;
   --panel: #F2F2F7;
-  --elevation-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --elevation-plan: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px -6px rgba(0, 0, 0, 0.08);
+  --elevation-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px -6px rgba(0, 0, 0, 0.08);
+  --elevation-card-none: none;
 
-  /* Structural neutral tokens derived from core palette */
-  --divider: color-mix(in srgb, var(--ink) 9%, transparent);
-  --dot-pattern: color-mix(in srgb, var(--ink) 12%, transparent);
-  --surface-bar: color-mix(in srgb, var(--surface-card) 88%, transparent);
-  --surface-pill-active: var(--ink);
-  --ink-on-active: var(--surface-card);
+  /* Glass & floating chrome tokens */
+  --glass-border: #EEEEEF;
+  --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  --board-bar-bg: rgba(255, 255, 255, 0.8);
+  --board-bar-blur: 2px;
+  --board-bar-fade-color: rgba(255, 255, 255, 0.95);
+  --board-bar-fade-width: 21px;
+  --board-pill-ink: #000000;
+  --add-btn-bg: rgba(255, 255, 255, 0.8);
+  --add-btn-blur: 2px;
+  --week-strip-bg: rgba(255, 255, 255, 0.6);
+  --week-strip-blur: 6px;
+  --expand-btn-bg: rgba(255, 255, 255, 0.95);
+
+  /* Selected board pill tokens (tinted grey per board colour) */
+  --board-all-active-bg: #E5E5EA;
+  --board-all-active-ink: #1C1C1E;
+  --board-blue-active-bg: #DFE1E6;
+  --board-blue-active-ink: #001F6E;
+  --board-green-active-bg: #DDE6E0;
+  --board-green-active-ink: #0B4A2B;
+  --board-red-active-bg: #E8DEDE;
+  --board-red-active-ink: #6E1410;
+
+  /* Top & bottom scroll fades */
+  --fade-top-start: #FAF9F7;
+  --fade-top-height: 150px;
+  --fade-top-blur: 10px;
+  --fade-bottom-end: #F2F2F7;
+  --fade-bottom-height: 100px;
+  --fade-bottom-blur: 10px;
+
+  /* Calendar shared panel & day cell tokens */
+  --calendar-radius: 28px;
+  --calendar-padding: 10px;
+  --calendar-cell-size: 40px;
+  --calendar-day-size: 16px;
+  --calendar-row-height: 40px;
+  --calendar-row-gap: 2px;
+  --week-day-past-opacity: 0.42;
+  --today-circle-bg: #6E6E73;
+  --today-circle-ink: #FFFFFF;
+  --selected-day-bg: #E5E5EA;
+  --selected-day-ink: #1C1C1E;
+  --smile-color: #1C1C1E;
+
+  /* Structural neutral tokens */
+  --divider: color-mix(in srgb, var(--ink) 8%, transparent);
+  --border-subtle: color-mix(in srgb, var(--ink) 6%, transparent);
+  --dot-pattern: color-mix(in srgb, var(--ink) 10%, transparent);
+  --surface-bar: rgba(255, 255, 255, 0.8);
+  --surface-bar-float: rgba(255, 255, 255, 0.8);
+  --surface-space-active: color-mix(in srgb, var(--ink) 7%, transparent);
+  --surface-memories: color-mix(in srgb, var(--surface-card) 62%, var(--surface-page));
+  --bar-shadow: 0 6px 24px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
   --surface-overlay: rgba(0, 0, 0, 0.28);
 
-  /* Sample board indicator tokens (temporary preview colours) */
-  --board-blue: #3B82F6;
-  --board-green: #22A06B;
-  --board-red: #E04F44;
+  /* Memory card tokens */
+  --memory-tag-bg: #E5E5EA;
+  --memory-tag-ink: #8E8E93;
+  --memory-title-ink: #8E8E93;
+  --memory-emoji-opacity: 0.6;
 
-  /* Map button brand colours (docs/design-system.md) */
-  --brand-2gis: #19B22E;
-  --brand-yandex: #FC3F1D;
-  --brand-ink: #FFFFFF;
+  /* Map button brand colours */
+  --brand-2gis: #19AA1E;
+  --brand-2gis-ink: #FFFFFF;
+  --brand-yandex-surface: #FFFFFF;
+  --brand-yandex-ink: #FC3F1D;
+  --brand-yandex-border: #E5E5EA;
+  --pin-accent: #E04F44;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  --board-pill-size: 16px;
+
+  --month-label-size: 11px;
+  --month-label-tracking: 0.06em;
+
+  --rail-weekday-size: 10px;
+  --rail-weekday-tracking: 0.08em;
+  --rail-day-size: 24px;
+  --rail-day-line-height: 26px;
+  --rail-day-tracking: -0.04em;
+
+  --card-time-size: 13px;
+  --title-size: 24px;
+  --title-weight: 600;
+  --title-line-height: 27px;
+  --title-tracking: -0.03em;
+  --note-size: 14px;
+  --note-line-height: 19px;
+  --route-time-size: 12px;
+  --route-address-size: 13px;
+  --map-btn-size: 11px;
+  --memory-tag-size: 10px;
+
   /* Spacing & shape */
-  --radius-card: 18px;
-  --radius-panel: 12px;
+  --radius-card: 22px;
+  --radius-panel: 16px;
+  --radius-map-btn: 12px;
+  --radius-memory-tag: 6px;
   --radius-control: 10px;
+  --radius-pill: 999px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -51,9 +133,54 @@
   --surface-card: #1C1C1E; /* temporary */
   --ink: #F2F2F7; /* temporary */
   --ink-muted: #98989D; /* temporary */
+  --ink-empty-day: #48484A; /* temporary */
   --panel: #2C2C2E; /* temporary */
-  --elevation-card: 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.08); /* temporary */
-  --surface-overlay: rgba(0, 0, 0, 0.55); /* temporary */
+  --elevation-plan: 0 0 0 0.5px rgba(255, 255, 255, 0.08); /* temporary */
+  --elevation-card: 0 0 0 0.5px rgba(255, 255, 255, 0.08); /* temporary */
+
+  --glass-border: rgba(255, 255, 255, 0.12); /* temporary */
+  --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.35); /* temporary */
+  --board-bar-bg: rgba(28, 28, 30, 0.8); /* temporary */
+  --board-bar-fade-color: rgba(28, 28, 30, 0.95); /* temporary */
+  --board-pill-ink: #F2F2F7; /* temporary */
+  --add-btn-bg: rgba(28, 28, 30, 0.8); /* temporary */
+  --week-strip-bg: rgba(28, 28, 30, 0.65); /* temporary */
+  --expand-btn-bg: rgba(44, 44, 46, 0.9); /* temporary */
+
+  --board-all-active-bg: #2C2C2E; /* temporary */
+  --board-all-active-ink: #F2F2F7; /* temporary */
+  --board-blue-active-bg: #1F2B44; /* temporary */
+  --board-blue-active-ink: #9DB8FF; /* temporary */
+  --board-green-active-bg: #1C3327; /* temporary */
+  --board-green-active-ink: #8BD9AE; /* temporary */
+  --board-red-active-bg: #3A2222; /* temporary */
+  --board-red-active-ink: #F5A39E; /* temporary */
+
+  --fade-top-start: #000000; /* temporary */
+  --fade-bottom-end: #000000; /* temporary */
+
+  --today-circle-bg: #636366; /* temporary */
+  --today-circle-ink: #FFFFFF; /* temporary */
+  --selected-day-bg: #2C2C2E; /* temporary */
+  --selected-day-ink: #F2F2F7; /* temporary */
+  --smile-color: #F2F2F7; /* temporary */
+
+  --divider: rgba(255, 255, 255, 0.1); /* temporary */
+  --border-subtle: rgba(255, 255, 255, 0.08); /* temporary */
+  --dot-pattern: rgba(255, 255, 255, 0.12); /* temporary */
+  --surface-bar: rgba(28, 28, 30, 0.82); /* temporary */
+  --surface-bar-float: rgba(28, 28, 30, 0.78); /* temporary */
+  --surface-space-active: rgba(255, 255, 255, 0.12); /* temporary */
+  --surface-memories: #141416; /* temporary */
+  --bar-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.12); /* temporary */
+  --surface-overlay: rgba(0, 0, 0, 0.58); /* temporary */
+
+  --memory-tag-bg: #2C2C2E; /* temporary */
+  --memory-tag-ink: #98989D; /* temporary */
+  --memory-title-ink: #98989D; /* temporary */
+
+  --brand-yandex-surface: #2C2C2E; /* temporary */
+  --brand-yandex-border: rgba(255, 255, 255, 0.12); /* temporary */
 }
 
 /* ==========================================================================
@@ -108,104 +235,198 @@ a:focus-visible {
   overflow: hidden;
 }
 
-/* Top bar: board selector + top-right add button */
+/* ==========================================================================
+   Top & bottom scroll fades
+   ========================================================================== */
+
+.top-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--fade-top-height);
+  background: linear-gradient(to bottom, var(--fade-top-start) 0%, transparent 100%);
+  backdrop-filter: blur(var(--fade-top-blur));
+  -webkit-backdrop-filter: blur(var(--fade-top-blur));
+  mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--fade-bottom-height);
+  background: linear-gradient(to bottom, transparent 0%, var(--fade-bottom-end) 85%);
+  backdrop-filter: blur(var(--fade-bottom-blur));
+  -webkit-backdrop-filter: blur(var(--fade-bottom-blur));
+  mask-image: linear-gradient(to bottom, transparent 0%, black 60%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 60%);
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* ==========================================================================
+   Top overlay: shared floating layout for every tab with a board bar
+   ========================================================================== */
+
+.top-overlay {
+  z-index: 20;
+  flex-shrink: 0;
+  background-color: var(--surface-page);
+}
+
+.top-overlay--floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: transparent;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.top-overlay--floating .top-bar,
+.top-overlay--floating .calendar-float {
+  pointer-events: auto;
+}
+
 .top-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: calc(10px + var(--safe-top)) 14px 10px;
-  background-color: var(--surface-bar);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--divider);
-  z-index: 20;
-  flex-shrink: 0;
+  gap: 4px;
+  padding: calc(10px + var(--safe-top)) 14px 4px;
+}
+
+.top-overlay:not(.top-overlay--floating) .top-bar {
+  padding-bottom: 10px;
 }
 
 .top-bar--settings {
-  justify-content: space-between;
+  justify-content: flex-start;
+  padding-bottom: 8px;
 }
 
 .top-bar__title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: var(--title-size);
+  font-weight: var(--title-weight);
+  line-height: var(--title-line-height);
+  letter-spacing: var(--title-tracking);
+}
+
+/* Board bar container */
+.board-bar-shell {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  background-color: var(--board-bar-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--board-bar-blur));
+  -webkit-backdrop-filter: blur(var(--board-bar-blur));
+  overflow: hidden;
 }
 
 .board-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   flex: 1;
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 2px 0;
 }
 
 .board-bar::-webkit-scrollbar {
   display: none;
 }
 
+.board-bar-fade {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  bottom: 3px;
+  width: var(--board-bar-fade-width);
+  background: linear-gradient(to right, transparent 0%, var(--board-bar-fade-color) 100%);
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  pointer-events: none;
+}
+
 .board-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--board-pill-size);
+  font-weight: 400;
   white-space: nowrap;
-  color: var(--ink-muted);
+  color: var(--board-pill-ink);
   background-color: transparent;
   transition: background-color 140ms ease, color 140ms ease;
   flex-shrink: 0;
 }
 
-.board-tab--active {
-  background-color: var(--surface-pill-active);
-  color: var(--ink-on-active);
+.board-tab--all.board-tab--active {
+  background-color: var(--board-all-active-bg);
+  color: var(--board-all-active-ink);
 }
 
-.board-tab__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
+.board-tab--blue.board-tab--active {
+  background-color: var(--board-blue-active-bg);
+  color: var(--board-blue-active-ink);
 }
 
-.board-tab__dot--blue {
-  background-color: var(--board-blue);
+.board-tab--green.board-tab--active {
+  background-color: var(--board-green-active-bg);
+  color: var(--board-green-active-ink);
 }
 
-.board-tab__dot--green {
-  background-color: var(--board-green);
+.board-tab--red.board-tab--active {
+  background-color: var(--board-red-active-bg);
+  color: var(--board-red-active-ink);
 }
 
-.board-tab__dot--red {
-  background-color: var(--board-red);
-}
-
+/* 44px floating + circle */
 .add-button {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background-color: var(--surface-card);
-  color: var(--ink);
-  box-shadow: var(--elevation-card);
+  background-color: var(--add-btn-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--add-btn-blur));
+  -webkit-backdrop-filter: blur(var(--add-btn-blur));
+  color: var(--board-pill-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: transform 120ms ease, opacity 120ms ease;
 }
 
 .add-button:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
+  opacity: 0.78;
 }
 
-/* Main scrollable space area */
+/* ==========================================================================
+   Main scrollable area
+   ========================================================================== */
+
 .main-content {
   flex: 1;
   min-height: 0;
@@ -214,68 +435,132 @@ a:focus-visible {
   position: relative;
 }
 
-.main-content--ideas {
+.main-content--ideas,
+.main-content--settings {
   background-color: var(--surface-page);
 }
 
 .main-content--plans {
   background-color: var(--surface-page);
-  background-image: radial-gradient(var(--dot-pattern) 1.25px, transparent 1.25px);
-  background-size: 18px 18px;
+  background-image: radial-gradient(var(--dot-pattern) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
-.main-content--settings {
-  background-color: var(--surface-page);
+.plans-screen {
+  padding-top: calc(130px + var(--safe-top));
+  padding-bottom: calc(112px + var(--safe-bottom));
 }
 
 .view-container {
-  padding: 16px 14px 28px;
+  padding: 6px 14px calc(112px + var(--safe-bottom));
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* ==========================================================================
-   Plans calendar (one week, expandable to month)
-   ========================================================================== */
-
-.calendar-card {
-  background-color: var(--surface-card);
-  border-radius: var(--radius-card);
-  box-shadow: var(--elevation-card);
-  padding: 12px;
+.main-content--ideas .view-container {
+  padding-top: calc(70px + var(--safe-top));
 }
 
-.calendar-header {
+/* ==========================================================================
+   Calendar — One shared panel & day cell for both week strip and month view
+   ========================================================================== */
+
+.calendar-float {
+  padding: 0 14px;
+}
+
+.calendar-panel {
+  padding: var(--calendar-padding);
+  border-radius: var(--calendar-radius);
+  background-color: var(--week-strip-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--week-strip-blur));
+  -webkit-backdrop-filter: blur(var(--week-strip-blur));
+}
+
+.calendar-week-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.calendar-week-row .calendar-grid--week {
+  flex: 1;
+  min-width: 0;
+}
+
+.calendar-panel__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  gap: 8px;
+  padding-left: 6px;
+  margin-bottom: 8px;
 }
 
-.calendar-header__label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+.calendar-panel__title-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.calendar-panel__month {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
-.calendar-header__toggle {
-  font-family: var(--font-mono);
-  font-size: 11px;
+.calendar-panel__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.calendar-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--ink-muted);
-  padding: 4px 8px;
-  border-radius: 8px;
+}
+
+.calendar-nav-btn:active {
   background-color: var(--panel);
+  color: var(--ink);
+}
+
+.calendar-expand-btn {
+  width: var(--calendar-cell-size);
+  height: var(--calendar-cell-size);
+  border-radius: 50%;
+  background-color: var(--expand-btn-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.calendar-expand-btn:active {
+  transform: scale(0.95);
+  opacity: 0.78;
 }
 
 .calendar-weekdays,
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: 2px;
   text-align: center;
 }
 
@@ -285,144 +570,207 @@ a:focus-visible {
 
 .calendar-weekday {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--rail-weekday-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--rail-weekday-tracking);
   color: var(--ink-muted);
   padding: 2px 0;
 }
 
+.calendar-grid--week {
+  grid-template-rows: var(--calendar-row-height);
+}
+
+/* Fixed 6-row height prevents jumping between 5-week and 6-week months */
+.calendar-grid--month {
+  grid-template-rows: repeat(6, var(--calendar-row-height));
+  row-gap: var(--calendar-row-gap);
+}
+
 .calendar-day {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  height: 36px;
-  border-radius: 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  width: var(--calendar-cell-size);
+  height: var(--calendar-cell-size);
+  padding: 0;
+  margin: auto;
+  border-radius: 50%;
+  font-family: var(--font-sans);
+  font-size: var(--calendar-day-size);
+  font-weight: 400;
+  line-height: 1;
   color: var(--ink);
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .calendar-day--outside {
-  color: var(--ink-muted);
-  opacity: 0.45;
+  color: var(--ink-empty-day);
 }
 
-.calendar-day--today {
-  background-color: var(--panel);
-  font-weight: 600;
+.calendar-day--past {
+  opacity: var(--week-day-past-opacity);
 }
 
 .calendar-day--selected {
-  background-color: var(--surface-pill-active);
-  color: var(--ink-on-active);
+  background-color: var(--selected-day-bg);
+  color: var(--selected-day-ink);
+  font-weight: 500;
+  opacity: 1;
 }
 
-.calendar-day__dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background-color: currentColor;
+.calendar-day--today {
+  background-color: var(--today-circle-bg);
+  color: var(--today-circle-ink);
+  font-weight: 500;
+  opacity: 1;
 }
 
-.calendar-day__dot--hidden {
-  visibility: hidden;
+.calendar-day__num {
+  position: relative;
+  z-index: 1;
 }
 
-/* Date rail layout for Plans */
+.calendar-day__smile {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 5px;
+  color: var(--smile-color);
+  pointer-events: none;
+}
+
+.calendar-day--today .calendar-day__smile {
+  color: var(--today-circle-ink);
+}
+
+/* ==========================================================================
+   Plans date rail feed
+   ========================================================================== */
+
 .plans-feed {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
+  padding: 0 14px;
+}
+
+.date-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.month-divider {
+  font-family: var(--font-mono);
+  font-size: var(--month-label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--month-label-tracking);
+  color: var(--ink-muted);
+  padding: 4px 2px 0;
 }
 
 .date-row {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: 40px minmax(0, 1fr);
   gap: 10px;
   align-items: start;
+}
+
+.date-row--empty {
+  padding: 6px 0;
 }
 
 .date-rail {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 8px;
-  font-family: var(--font-mono);
+  padding: 6px 0 0;
   text-align: center;
+  width: 40px;
 }
 
 .date-rail--empty {
-  padding: 6px 0;
+  padding: 0;
 }
 
-.date-rail__day {
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.1;
-  color: var(--ink);
+.date-rail--memory {
+  padding: 6px 0 0;
 }
 
 .date-rail__weekday {
-  font-size: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--rail-weekday-size);
+  font-weight: 500;
   text-transform: uppercase;
+  letter-spacing: var(--rail-weekday-tracking);
   color: var(--ink-muted);
-  margin-top: 2px;
+  line-height: 1.2;
 }
 
-.date-rail--empty .date-rail__day,
-.date-rail--empty .date-rail__weekday {
-  color: var(--ink-muted);
-  opacity: 0.65;
-}
-
-.date-rail__today-mark {
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.date-rail__day {
+  font-family: var(--font-sans);
+  font-size: var(--rail-day-size);
+  font-weight: 700;
+  line-height: var(--rail-day-line-height);
+  letter-spacing: var(--rail-day-tracking);
   color: var(--ink);
-  margin-top: 3px;
-  font-weight: 600;
+}
+
+.date-rail--empty .date-rail__weekday,
+.date-rail--empty .date-rail__day {
+  color: var(--ink-empty-day);
+}
+
+.date-rail--memory .date-rail__day {
+  color: var(--ink-muted);
 }
 
 .date-row__cards {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
 .empty-day-slot {
-  display: flex;
-  align-items: center;
+  display: block;
+  width: 100%;
   min-height: 36px;
-  padding: 6px 10px;
   border-radius: var(--radius-panel);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-muted);
-  text-align: left;
+  background-color: transparent;
 }
 
 .empty-day-slot:active {
-  background-color: var(--panel);
+  background-color: var(--divider);
 }
 
 /* ==========================================================================
-   Ideas sections: Memories card, Pinned, All Ideas
+   Ideas sections: quiet Memories card, Pinned, All Ideas, Empty action
    ========================================================================== */
 
 .memories-banner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   width: 100%;
-  padding: 14px 16px;
+  padding: 12px 14px;
   border-radius: var(--radius-card);
-  background-color: var(--surface-card);
-  box-shadow: var(--elevation-card);
+  background-color: var(--surface-memories);
+  border: 1px solid var(--border-subtle);
   text-align: left;
+}
+
+.memories-banner__icon {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
 .memories-banner__body {
@@ -432,16 +780,17 @@ a:focus-visible {
 
 .memories-banner__label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--ink-muted);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .memories-banner__text {
-  font-size: 14px;
-  color: var(--ink);
+  font-size: 13px;
+  color: var(--ink-muted);
   line-height: 1.35;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -451,22 +800,23 @@ a:focus-visible {
 .memories-banner__chevron {
   color: var(--ink-muted);
   flex-shrink: 0;
+  opacity: 0.7;
 }
 
 .section-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .section-label {
   margin: 0;
   padding: 0 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--month-label-size);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--month-label-tracking);
   color: var(--ink-muted);
 }
 
@@ -480,37 +830,58 @@ a:focus-visible {
   padding: 24px 16px;
   border-radius: var(--radius-card);
   background-color: var(--surface-card);
-  box-shadow: var(--elevation-card);
   text-align: center;
   color: var(--ink-muted);
   font-size: 14px;
 }
 
+.empty-action-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+}
+
+.empty-action-btn {
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+}
+
+.empty-action-btn:active {
+  background-color: var(--panel);
+}
+
 /* ==========================================================================
-   ItemCard (single component, plan & idea layouts)
+   ItemCard (Plan & Idea layouts, Figma specs)
    ========================================================================== */
 
 .item-card {
   background-color: var(--surface-card);
   border-radius: var(--radius-card);
-  box-shadow: var(--elevation-card);
-  padding: 14px 16px;
+  box-shadow: var(--elevation-plan);
+  padding: 16px 16px 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
-.item-card--memory .item-card__title,
-.item-card--memory .item-card__note {
-  color: var(--ink-muted);
+/* No shadows on Ideas (docs/design-direction.md) */
+.item-card--idea {
+  box-shadow: var(--elevation-card-none);
+  border: 1px solid var(--border-subtle);
 }
 
 .item-card__head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .item-card__head-text {
@@ -526,30 +897,57 @@ a:focus-visible {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--card-time-size);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.item-card__time {
+  color: var(--ink);
+}
+
+.item-card__memory-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 6px;
+  border-radius: var(--radius-memory-tag);
+  background-color: var(--memory-tag-bg);
+  color: var(--memory-tag-ink);
+  font-family: var(--font-mono);
+  font-size: var(--memory-tag-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.item-card__pinned {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--ink-muted);
 }
 
-.item-card__tag {
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.item-card__pin-icon {
+  color: var(--pin-accent);
 }
 
 .item-card__title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-size: var(--title-size);
+  font-weight: var(--title-weight);
+  line-height: var(--title-line-height);
+  letter-spacing: var(--title-tracking);
   color: var(--ink);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
-}
-
-.item-card--idea .item-card__title {
-  font-size: 22px;
+  text-overflow: ellipsis;
 }
 
 .item-card__emoji {
@@ -565,51 +963,65 @@ a:focus-visible {
 
 .item-card__note {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.42;
-  color: var(--ink);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+  font-family: var(--font-sans);
+  font-size: var(--note-size);
+  font-weight: 400;
+  line-height: var(--note-line-height);
+  color: var(--ink-muted);
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/* Getting there box (only when item has an address) */
 .getting-there {
   background-color: var(--panel);
   border-radius: var(--radius-panel);
-  padding: 10px 12px;
+  padding: 8px 8px 8px 14px;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.getting-there__times {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink);
-}
-
-.getting-there__bottom {
-  display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-width: 0;
 }
 
-.getting-there__address {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--ink-muted);
+.getting-there__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   min-width: 0;
   flex: 1;
 }
 
+.getting-there__times {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--route-time-size);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.getting-there__address {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--route-address-size);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .map-buttons {
   display: inline-flex;
+  align-items: center;
   gap: 6px;
   flex-shrink: 0;
 }
@@ -618,32 +1030,69 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5px 8px;
-  border-radius: 8px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-map-btn);
+  font-family: var(--font-sans);
+  font-size: var(--map-btn-size);
+  font-weight: 700;
   text-decoration: none;
-  color: var(--brand-ink);
   line-height: 1;
 }
 
 .map-button--2gis {
   background-color: var(--brand-2gis);
+  color: var(--brand-2gis-ink);
 }
 
 .map-button--yandex {
-  background-color: var(--brand-yandex);
+  background-color: var(--brand-yandex-surface);
+  color: var(--brand-yandex-ink);
+  border: 1px solid var(--brand-yandex-border);
+}
+
+/* Memory state: muted title, muted emoji, muted time */
+.item-card--memory .item-card__title,
+.item-card--memory .item-card__time,
+.item-card--memory .item-card__note,
+.item-card--memory .getting-there__times {
+  color: var(--memory-title-ink);
+}
+
+.item-card--memory .item-card__emoji {
+  opacity: var(--memory-emoji-opacity);
+}
+
+.item-card--memory .getting-there {
+  opacity: 0.72;
+}
+
+.item-card__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.memory-plan-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--board-all-active-bg);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.memory-plan-btn:active {
+  opacity: 0.72;
 }
 
 /* ==========================================================================
-   Settings view (theme switch only)
+   Settings view (grouped theme control only)
    ========================================================================== */
 
 .settings-group {
   background-color: var(--surface-card);
   border-radius: var(--radius-card);
-  box-shadow: var(--elevation-card);
+  border: 1px solid var(--border-subtle);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -653,10 +1102,10 @@ a:focus-visible {
 .settings-group__title {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--month-label-size);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--month-label-tracking);
   color: var(--ink-muted);
 }
 
@@ -685,19 +1134,34 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   Bottom Spaces bar
+   Floating frosted Spaces bar (kept over the bottom fade)
    ========================================================================== */
 
+.spaces-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 20px calc(14px + var(--safe-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 25;
+}
+
 .spaces-bar {
+  pointer-events: auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 8px 12px calc(8px + var(--safe-bottom));
-  background-color: var(--surface-bar);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid var(--divider);
-  flex-shrink: 0;
-  z-index: 20;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 312px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-bar-float);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: var(--bar-shadow);
+  border: 1px solid var(--border-subtle);
 }
 
 .spaces-tab {
@@ -705,16 +1169,19 @@ a:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  padding: 6px 8px;
-  border-radius: var(--radius-control);
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: var(--radius-pill);
   color: var(--ink-muted);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .spaces-tab--active {
   color: var(--ink);
+  background-color: var(--surface-space-active);
+  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -734,7 +1201,7 @@ a:focus-visible {
 .sheet {
   background-color: var(--surface-page);
   border-radius: 22px 22px 0 0;
-  max-height: 82%;
+  max-height: 86%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -747,6 +1214,7 @@ a:focus-visible {
   justify-content: space-between;
   padding: 16px 16px 12px;
   border-bottom: 1px solid var(--divider);
+  background-color: var(--surface-page);
 }
 
 .sheet__title {
@@ -760,8 +1228,9 @@ a:focus-visible {
   font-size: 12px;
   color: var(--ink-muted);
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-pill);
   background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
 }
 
 .sheet__body {
@@ -772,6 +1241,10 @@ a:focus-visible {
   gap: 10px;
 }
 
+.sheet__body--memories {
+  padding: 4px 14px 16px;
+}
+
 .create-option {
   display: flex;
   align-items: center;
@@ -780,7 +1253,7 @@ a:focus-visible {
   padding: 14px 16px;
   border-radius: var(--radius-card);
   background-color: var(--surface-card);
-  box-shadow: var(--elevation-card);
+  border: 1px solid var(--border-subtle);
   text-align: left;
   font-size: 15px;
   font-weight: 500;
@@ -797,15 +1270,15 @@ a:focus-visible {
 .toast {
   position: absolute;
   left: 50%;
-  bottom: calc(74px + var(--safe-bottom));
+  bottom: calc(86px + var(--safe-bottom));
   transform: translateX(-50%);
   background-color: var(--ink);
   color: var(--surface-card);
   padding: 9px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
   z-index: 50;
-  box-shadow: var(--elevation-card);
+  box-shadow: var(--bar-shadow);
 }

@@ -39,23 +39,25 @@ const SPACE_ITEMS = [
 
 export default function SpacesBar({ activeSpace, onSelectSpace }) {
   return (
-    <nav className="spaces-bar" role="tablist" aria-label={t('app.name')}>
-      {SPACE_ITEMS.map((item) => {
-        const isActive = activeSpace === item.id;
-        return (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={isActive}
-            className={`spaces-tab${isActive ? ' spaces-tab--active' : ''}`}
-            onClick={() => onSelectSpace(item.id)}
-          >
-            {item.renderIcon()}
-            <span>{t(item.labelKey)}</span>
-          </button>
-        );
-      })}
-    </nav>
+    <div className="spaces-dock">
+      <nav className="spaces-bar" role="tablist" aria-label={t('app.name')}>
+        {SPACE_ITEMS.map((item) => {
+          const isActive = activeSpace === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`spaces-tab${isActive ? ' spaces-tab--active' : ''}`}
+              onClick={() => onSelectSpace(item.id)}
+            >
+              {item.renderIcon()}
+              <span>{t(item.labelKey)}</span>
+            </button>
+          );
+        })}
+      </nav>
+    </div>
   );
 }
