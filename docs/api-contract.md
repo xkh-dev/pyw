@@ -6,7 +6,7 @@ Status: draft. Inputs, outputs and errors are filled in per operation as we buil
 
 ## Common errors
 
-- `unauthenticated` — missing or invalid `initData`
+- `unauthenticated` — the request doesn't come from a verified Telegram user
 - `forbidden` — the user isn't a member of the board
 - `not_found` — no such item or board, or the user can't see it
 - `invalid` — the input breaks a rule

@@ -39,7 +39,7 @@ Follow the Google developer documentation style guide:
 - Numbered lists for steps, bullets for unordered points, tables only to compare.
 - Code font for code, file names, commands, fields, and environment variables.
 - Descriptive link text, never "here". Use relative links between docs.
-- Absolute dates (2026-11-08), never "today" or "recently".
+- Absolute dates (08.11.2026), never "today" or "recently".
 
 pyw voice on top of that: calm and plain. No marketing words, exclamation marks, or hype ("powerful", "seamless", "robust"), and no filler ("simply", "just", "easy").
 
@@ -76,7 +76,7 @@ New doc types need a clear reader and a place in this list.
 
 ## Build log
 
-The build log has one H2 per Step and one H3 per issue entry. Title entries `YYYY-MM-DD · #<issue> <issue title>` and list their PR numbers. Use the entry format for the issue type:
+The build log has one H2 per Step and one H3 per issue entry. Title entries `DD.MM.YYYY · #<issue> <issue title>` and list their PR numbers. Use the entry format for the issue type:
 
 - Story: the user story, what changed for people using the app, and why.
 - Task: what changed and why.
@@ -95,4 +95,3 @@ The build log has one H2 per Step and one H3 per issue entry. Title entries `YYY
 ## Related
 
 - [Documentation index](../../docs/README.md)
-- [Copilot instructions](../copilot-instructions.md)

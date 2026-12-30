@@ -23,11 +23,12 @@
 - The frontend talks to the backend only through the operations in docs/api-contract.md.
 - Cloudflare Workers and D1 are temporary development infrastructure. No Cloudflare-specific code outside the Cloudflare adapter.
 - Don't add Firebase, Supabase or any other backend.
-- No npm packages in backend code that would not run on Telegram Serverless. Prefer plain JavaScript.
+- Shared modules are plain JavaScript with no dependencies. Provider-specific dependencies are allowed only inside their adapter.
+- AI Studio is the building tool, not a backend. Don't generate a Node.js server or use AI Studio's own backend or database features.
 
 ## Security rules
 
-- Authenticate every request with verified Telegram Mini App `initData`, in every environment.
+- Every request must come from a verified Telegram user, in every environment. The adapter decides how: Cloudflare verifies `initData`; Telegram Serverless uses its verified caller context.
 - Never trust a user ID, board ID or item ID sent by the client. Check the caller's membership on every request.
 - Don't create test logins, fake users or any other way to access data without Telegram sign-in.
 - Previews may use static sample data that never touches the backend.
