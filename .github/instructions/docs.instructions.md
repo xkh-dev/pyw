@@ -39,7 +39,7 @@ Follow the Google developer documentation style guide:
 - Numbered lists for steps, bullets for unordered points, tables only to compare.
 - Code font for code, file names, commands, fields, and environment variables.
 - Descriptive link text, never "here". Use relative links between docs.
-- Absolute dates (2026-11-08), never "today" or "recently".
+- Absolute dates (08.11.2026), never "today" or "recently".
 
 pyw voice on top of that: calm and plain. No marketing words, exclamation marks, or hype ("powerful", "seamless", "robust"), and no filler ("simply", "just", "easy").
 
