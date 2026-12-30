@@ -67,4 +67,4 @@ States: Memory (tag and muted text), Pinned (in the Pinned section).
 | Boards | Their board colour and colour name |
 | Forwarded (later) | Telegram's forward icon, no name |
 
-A new board opens empty, with actions for the current Space (+ Add Plan or + Add Idea) and an invite action. How people create a board is open (see decision 005).
+A new board opens empty, with actions for the current Space (+ Add Plan or + Add Idea) and an invite action. People create a board with the plus button in the top right (see decision 005).
