@@ -6,16 +6,16 @@ The structure is decided. Colours, shadows and final styling come later, so ever
 
 ## Tokens
 
-| Token | Now | Later |
-|---|---|---|
-| `surface-page` | #F2F2F7 | — |
-| `surface-card` | #FFFFFF | board tint |
-| `ink` | #1C1C1E | board ink |
-| `ink-muted` | #8E8E93 | — |
-| `panel` | #F2F2F7 | — |
-| `elevation-card` | neutral, soft | to decide |
+| Token | Now (light) | Dark (temporary) | Later |
+|---|---|---|---|
+| `surface-page` | #F2F2F7 | #000000 | — |
+| `surface-card` | #FFFFFF | #1C1C1E | board tint |
+| `ink` | #1C1C1E | #F2F2F7 | board ink |
+| `ink-muted` | #8E8E93 | #98989D | — |
+| `panel` | #F2F2F7 | #2C2C2E | — |
+| `elevation-card` | neutral, soft | dark shadow + hairline | to decide |
 
-Light, dark and system themes use the same token names.
+Light, dark and system themes use the same token names. Dark values are temporary until final styling is decided.
 
 ## Type
 
