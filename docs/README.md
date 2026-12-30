@@ -10,6 +10,7 @@ Browse this index to find pyw's documentation, references and repository rules.
 ## Explanation
 
 - [Architecture](architecture.md) — how the parts fit and the two environments
+- [Design direction](design-direction.md) — how pyw should look and feel.
 - [001 · Telegram Serverless for production](decisions/001-telegram-serverless-production.md)
 - [002 · Cloudflare for development](decisions/002-cloudflare-for-development.md)
 - [003 · Navigation](decisions/003-navigation.md)
