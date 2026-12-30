@@ -1,0 +1,173 @@
+import { getDateKeyInTimeZone, shiftDateKey } from '../../shared/item-state.js';
+
+/**
+ * Static sample data for preview only. Never sent to or read from a backend.
+ */
+export const SAMPLE_TIME_ZONE = 'UTC';
+
+const todayKey = getDateKeyInTimeZone(SAMPLE_TIME_ZONE);
+
+export const SAMPLE_BOARDS = [
+  {
+    id: 'blue',
+    nameKey: 'board.blue',
+    color: 'blue',
+    timeZone: SAMPLE_TIME_ZONE,
+  },
+  {
+    id: 'green',
+    nameKey: 'board.green',
+    color: 'green',
+    timeZone: SAMPLE_TIME_ZONE,
+  },
+  {
+    id: 'red',
+    nameKey: 'board.red',
+    color: 'red',
+    timeZone: SAMPLE_TIME_ZONE,
+  },
+];
+
+export const SAMPLE_ITEMS = [
+  {
+    id: 'plan-coffee',
+    boardId: 'blue',
+    emoji: '☕️',
+    title: 'Morning filter coffee walk',
+    date: todayKey,
+    startTime: '10:30',
+    note: 'Meet near the corner bakery, then stroll along the embankment.',
+    address: '14 Cedar Street, Riverfront',
+    leaveBy: '10:05',
+    travelTime: '22 min',
+    mapLinks: {
+      dgis: 'https://2gis.com/',
+      yandex: 'https://yandex.com/maps/',
+    },
+    pinned: false,
+  },
+  {
+    id: 'plan-gallery',
+    boardId: 'green',
+    emoji: '🖼️',
+    title: 'Printmaking exhibition at the dockhouse',
+    date: shiftDateKey(todayKey, 1),
+    startTime: '15:00',
+    note: 'Free entry on weekends. Grab tickets at the front desk.',
+    address: 'Dockhouse Hall, North Pier 4',
+    leaveBy: '14:25',
+    travelTime: '30 min',
+    mapLinks: {
+      dgis: 'https://2gis.com/',
+      yandex: 'https://yandex.com/maps/',
+    },
+    pinned: false,
+  },
+  {
+    id: 'plan-dinner',
+    boardId: 'red',
+    emoji: '🍜',
+    title: 'Late ramen with everyone',
+    date: shiftDateKey(todayKey, 3),
+    startTime: '19:30',
+    note: '',
+    address: '8 Market Lane',
+    leaveBy: '',
+    travelTime: '',
+    mapLinks: {
+      yandex: 'https://yandex.com/maps/',
+    },
+    pinned: false,
+  },
+  {
+    id: 'idea-pottery',
+    boardId: 'blue',
+    emoji: '🏺',
+    title: 'Saturday wheel-throwing workshop',
+    date: null,
+    startTime: '',
+    note: 'Small studio with two-hour beginner sessions and kiln firing included.',
+    address: '29 Clay Alley, Courtyard B',
+    leaveBy: '',
+    travelTime: '',
+    mapLinks: {
+      dgis: 'https://2gis.com/',
+      yandex: 'https://yandex.com/maps/',
+    },
+    pinned: true,
+  },
+  {
+    id: 'idea-botanical',
+    boardId: 'green',
+    emoji: '🌿',
+    title: 'Greenhouse afternoon',
+    date: null,
+    startTime: '',
+    note: 'Best right after rain when the palm house is warm and quiet.',
+    address: '',
+    leaveBy: '',
+    travelTime: '',
+    mapLinks: null,
+    pinned: true,
+  },
+  {
+    id: 'idea-flea',
+    boardId: 'red',
+    emoji: '📻',
+    title: 'Sunday flea market',
+    date: null,
+    startTime: '',
+    note: 'Old cameras, vinyl crates, and warm pastries near the east gate.',
+    address: 'Old Depot Square',
+    leaveBy: '',
+    travelTime: '',
+    mapLinks: {
+      dgis: 'https://2gis.com/',
+    },
+    pinned: false,
+  },
+  {
+    id: 'idea-ferry',
+    boardId: 'blue',
+    emoji: '⛴️',
+    title: 'Sunset river ferry loop',
+    date: null,
+    startTime: '',
+    note: 'Bring a light jacket for the upper deck.',
+    address: '',
+    leaveBy: '',
+    travelTime: '',
+    mapLinks: null,
+    pinned: false,
+  },
+  {
+    id: 'memory-picnic',
+    boardId: 'green',
+    emoji: '🧺',
+    title: 'Hilltop picnic & cards',
+    date: shiftDateKey(todayKey, -2),
+    startTime: '16:00',
+    note: 'Found a shaded bench overlooking the bay and stayed until dusk.',
+    address: 'South Ridge Meadow',
+    leaveBy: '',
+    travelTime: '',
+    mapLinks: null,
+    pinned: false,
+  },
+  {
+    id: 'memory-cinema',
+    boardId: 'red',
+    emoji: '🎬',
+    title: '35mm midnight screening',
+    date: shiftDateKey(todayKey, -5),
+    startTime: '22:00',
+    note: 'Classic print with a short talk beforehand.',
+    address: 'Central Cinema, Hall 2',
+    leaveBy: '',
+    travelTime: '',
+    mapLinks: null,
+    pinned: false,
+  },
+];
+
+export const SAMPLE_TODAY_KEY = todayKey;
