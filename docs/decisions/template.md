@@ -8,7 +8,7 @@ State whether the decision is proposed, accepted, or replaced by another ADR.
 
 ## Date
 
-Record the decision date as `YYYY-MM-DD`.
+Record the decision date as `DD.MM.YYYY`.
 
 ## Context
 
