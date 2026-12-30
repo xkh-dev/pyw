@@ -1,6 +1,7 @@
 # Design system
 
 Reference: [Figma · pyw · Structure (greyscale)](https://www.figma.com/design/ZAIBLDabGdQ262BMKpJVQr/pyw?node-id=19-2)
+See also [Design direction](design-direction.md).
 
 The structure is decided. Colours, shadows and final styling come later, so everything uses tokens.
 
