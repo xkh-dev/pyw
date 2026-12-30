@@ -3,7 +3,7 @@
 ## Branches
 
 - `main` — stable and reviewed. Deploys to the Cloudflare test environment. Never edited directly.
-- `ai-studio` — the default branch and work in progress. Google AI Studio syncs only to the default branch, so it pushes here. Deploys to the Cloudflare dev environment. After each merge into `main`, it's recreated from `main`.
+- `ai-studio` — the default branch and work in progress. Google AI Studio syncs only to the default branch, so it pushes here. Deploys to the Cloudflare dev environment. After each merge into `main`, it's recreated from `main`. A GitHub Action resets it to main after each merge.
 
 ## Workflow
 
