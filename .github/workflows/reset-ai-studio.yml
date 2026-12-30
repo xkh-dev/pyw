@@ -1,0 +1,21 @@
+name: Reset ai-studio after merge
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  reset:
+    if: github.event.pull_request.merged == true && github.event.pull_request.head.ref == 'ai-studio'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Point ai-studio at main
+        run: git push origin main:ai-studio --force
